@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>לשכת הניסוח · התכתבויות עם שותפים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe3;
+    --paper-2:#efe8d8;
+    --ink:#1b2735;
+    --ink-soft:#3d4a59;
+    --muted:#7d7363;
+    --accent:#b1502f;
+    --accent-soft:#c9714f;
+    --line:#cdc3ad;
+    --line-soft:#ddd4be;
+    --seal:#9a3f24;
+    --ok:#3f6b4a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(circle at 18% 8%, rgba(177,80,47,.05), transparent 42%),
+      radial-gradient(circle at 88% 92%, rgba(27,39,53,.05), transparent 45%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Assistant',sans-serif;
+    line-height:1.6;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:38px 26px 70px;}
+  header.masthead{
+    border-bottom:2px solid var(--ink);
+    padding-bottom:18px;margin-bottom:6px;
+    display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .masthead .brand{display:flex;align-items:center;gap:16px;}
+  .seal{
+    width:54px;height:54px;border-radius:50%;flex:0 0 auto;
+    border:2px solid var(--seal);color:var(--seal);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:24px;
+    box-shadow:inset 0 0 0 3px rgba(154,63,36,.18);
+    transform:rotate(-4deg);
+  }
+  h1{
+    font-family:'Frank Ruhl Libre',serif;font-weight:900;
+    font-size:30px;margin:0;line-height:1.1;letter-spacing:-.5px;
+  }
+  .masthead .sub{font-size:13.5px;color:var(--muted);margin-top:3px;letter-spacing:.2px;}
+  .skill-tag{
+    font-size:11.5px;color:var(--accent);font-weight:600;
+    border:1px solid var(--accent);border-radius:2px;padding:3px 9px;white-space:nowrap;
+    text-transform:lowercase;letter-spacing:.4px;
+  }
+  .rule-thin{height:1px;background:var(--line);margin:0 0 26px;}
+  .grid{display:grid;grid-template-columns:1fr 1.05fr;gap:30px;align-items:start;}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;}}
+  .panel-title{
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:15px;
+    color:var(--ink);margin:0 0 14px;display:flex;align-items:center;gap:10px;
+  }
+  .panel-title::before{content:"";width:22px;height:2px;background:var(--accent);}
+  label.field{display:block;margin-bottom:15px;}
+  label.field > span{
+    display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    margin-bottom:5px;letter-spacing:.2px;
+  }
+  label.field .hint{color:var(--muted);font-weight:400;}
+  input[type=text], textarea{
+    width:100%;font-family:'Assistant',sans-serif;font-size:14.5px;color:var(--ink);
+    background:rgba(255,255,255,.55);
+    border:1px solid var(--line);border-radius:3px;padding:9px 11px;outline:none;
+    transition:border-color .15s, background .15s, box-shadow .15s;
+  }
+  input[type=text]:focus, textarea:focus{
+    border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(177,80,47,.1);
+  }
+  textarea{resize:vertical;min-height:58px;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px;}
+  .chip{
+    font-family:'Assistant',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.4);color:var(--ink-soft);
+    border-radius:2px;padding:6px 11px;transition:all .14s;line-height:1.2;
+  }
+  .chip:hover{border-color:var(--accent-soft);color:var(--accent);}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:var(--paper);}
+  .tone-row{display:flex;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px;}
+  .tone-row button{
+    flex:1;font-family:'Assistant',sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+    border:none;background:rgba(255,255,255,.4);color:var(--ink-soft);padding:9px 4px;transition:all .14s;
+    border-inline-start:1px solid var(--line);
+  }
+  .tone-row button:first-child{border-inline-start:none;}
+  .tone-row button.active{background:var(--accent);color:#fff;}
+  .generate{
+    width:100%;font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:16px;cursor:pointer;
+    background:var(--ink);color:var(--paper);border:none;border-radius:3px;padding:13px;
+    letter-spacing:.3px;transition:background .15s, transform .05s;display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  .generate:hover{background:#0f1a26;}
+  .generate:active{transform:translateY(1px);}
+  .generate:disabled{opacity:.55;cursor:wait;}
+  .spinner{width:15px;height:15px;border:2px solid rgba(244,239,227,.35);border-top-color:var(--paper);border-radius:50%;animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .letter-shell{position:relative;}
+  .letter{
+    background:#fdfcf7;border:1px solid var(--line);
+    box-shadow:0 1px 0 var(--line-soft), 0 18px 40px -28px rgba(27,39,53,.5);
+    padding:30px 30px 26px;position:relative;min-height:300px;
+    background-image:linear-gradient(transparent 0,transparent calc(100% - 1px));
+  }
+  .letter::before{
+    content:"";position:absolute;inset:7px;border:1px solid var(--line-soft);pointer-events:none;
+  }
+  .letter .body-text{
+    position:relative;white-space:pre-wrap;font-size:15px;line-height:1.85;color:var(--ink);
+    font-family:'Assistant',sans-serif;
+  }
+  .letter .subject{
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:16px;color:var(--ink);
+    border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:14px;position:relative;
+  }
+  .placeholder{
+    color:var(--muted);font-size:14px;text-align:center;padding:60px 20px;position:relative;
+    font-family:'Frank Ruhl Libre',serif;line-height:1.7;
+  }
+  .placeholder .big{display:block;font-size:40px;color:var(--line);margin-bottom:14px;}
+  .out-actions{display:flex;gap:8px;margin:14px 0 0;}
+  .btn-ghost{
+    font-family:'Assistant',sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+    background:transparent;border:1px solid var(--line);color:var(--ink-soft);
+    border-radius:3px;padding:8px 14px;transition:all .14s;
+  }
+  .btn-ghost:hover{border-color:var(--ink);color:var(--ink);}
+  .btn-ghost.copied{border-color:var(--ok);color:var(--ok);}
+  .checklist{margin-top:24px;border-top:1px dashed var(--line);padding-top:16px;}
+  .checklist h4{
+    font-family:'Frank Ruhl Libre',serif;font-weight:700;font-size:13px;margin:0 0 9px;color:var(--ink);
+    letter-spacing:.2px;
+  }
+  .checklist label{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--ink-soft);margin-bottom:7px;cursor:pointer;}
+  .checklist input{margin-top:3px;accent-color:var(--accent);}
+  .src-note{font-size:11.5px;color:var(--muted);margin-top:8px;font-style:italic;}
+  .err{font-size:12.5px;color:var(--seal);margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <div class="seal">נ</div>
+      <div>
+        <h1>לשכת הניסוח</h1>
+        <div class="sub">התכתבויות ממלכתיות עם משרדים, רשויות, ספקים, חוקרים ושותפים</div>
+      </div>
+    </div>
+    <div class="skill-tag">stakeholder-correspondence</div>
+  </header>
+  <div class="rule-thin"></div>
+  <div class="grid">
+    <section>
+      <div class="panel-title">סוג הפנייה</div>
+      <div class="chips" id="chips"></div>
+      <label class="field">
+        <span>הגורם הנמען <span class="hint">— מי מקבל את הפנייה</span></span>
+        <input type="text" id="recipient" placeholder="לדוגמה: מנהלת אגף ברשות מקומית / רכז במשרד הרווחה" />
+      </label>
+      <label class="field">
+        <span>הנושא <span class="hint">— במה מדובר</span></span>
+        <input type="text" id="topic" placeholder="לדוגמה: השלמת נתוני ביצוע תקציבי תחת החלטה 550" />
+      </label>
+      <label class="field">
+        <span>מועד נדרש <span class="hint">— לא חובה</span></span>
+        <input type="text" id="deadline" placeholder="לדוגמה: עד יום חמישי הקרוב, 30.6" />
+      </label>
+      <label class="field">
+        <span>סיבת הדחיפות / ההקשר המקצועי <span class="hint">— לא חובה</span></span>
+        <textarea id="reason" placeholder="לדוגמה: הנתונים נדרשים לדוח הביניש לוועדת ההיגוי הבין-משרדית"></textarea>
+      </label>
+      <div class="panel-title" style="margin-top:6px;">עוצמת הטון</div>
+      <div class="tone-row" id="tone">
+        <button data-tone="עדין">עדין</button>
+        <button data-tone="מאוזן" class="active">מאוזן</button>
+        <button data-tone="נחרץ">נחרץ</button>
+      </div>
+      <label class="field">
+        <span>חתימה <span class="hint">— שם ותפקיד</span></span>
+        <input type="text" id="signer" value="מנהל אגף תעסוקה ורווחה" />
+      </label>
+      <button class="generate" id="go">נסח טיוטה ממלכתית</button>
+      <div class="err" id="err"></div>
+    </section>
+    <section class="letter-shell">
+      <div class="panel-title">הטיוטה</div>
+      <div class="letter">
+        <div id="out">
+          <div class="placeholder">
+            <span class="big">׳</span>
+            בחרו סוג פנייה, מלאו את הפרטים<br>ולחצו "נסח טיוטה ממלכתית".
+          </div>
+        </div>
+      </div>
+      <div class="out-actions" id="actions" style="display:none;">
+        <button class="btn-ghost" id="copy">העתקת הטקסט</button>
+        <button class="btn-ghost" id="regen">ניסוח חלופי</button>
+      </div>
+      <div class="src-note" id="srcnote"></div>
+      <div class="checklist">
+        <h4>בדיקת איכות לפני שליחה</h4>
+        <label><input type="checkbox"> ברור מה מבקשים?</label>
+        <label><input type="checkbox"> הדחיפות מוסברת ולא רק נאמרת?</label>
+        <label><input type="checkbox"> הנוסח שומר על יחסים טובים?</label>
+        <label><input type="checkbox"> אפשר לשלוח את הטקסט כפי שהוא?</label>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+const SITUATIONS = [
+  "בקשת עדכון או השלמת מידע",
+  "תזכורת לפני דדליין",
+  "דרישה להשלמת חתימות או מסמכים",
+  "התייחסות לפערים בדיווח",
+  "בקשה לתיקון חשבונית",
+  "העברת סיכום או חומרים",
+  "תגובה לביקורת או אי-הבנה",
+  "תודה לשותפים לאחר מפגש",
+];
+let state = { situation: SITUATIONS[0], tone: "מאוזן" };
+const chipsEl = document.getElementById('chips');
+SITUATIONS.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='chip'+(i===0?' active':'');
+  b.textContent=s;
+  b.onclick=()=>{ state.situation=s; [...chipsEl.children].forEach(c=>c.classList.remove('active')); b.classList.add('active'); };
+  chipsEl.appendChild(b);
+});
+const toneEl=document.getElementById('tone');
+[...toneEl.children].forEach(b=>{
+  b.onclick=()=>{ state.tone=b.dataset.tone; [...toneEl.children].forEach(x=>x.classList.remove('active')); b.classList.add('active'); };
+});
+const val=id=>document.getElementById(id).value.trim();
+function toneGuide(t){
+  if(t==="עדין") return "טון רך ומתון, דגש מובהק על שמירת יחסים והבנה הדדית.";
+  if(t==="נחרץ") return "טון נחרץ, ברור וחד, תוך שמירה על כבוד — הדגש את חשיבות הנושא ואת השלכות העיכוב, ללא איום או האשמה.";
+  return "טון מאוזן בין נחישות לרגישות.";
+}
+function buildSystem(){
+  return "אתה עוזר ניסוח עבור מנהל אגף בכיר בשירות הציבורי בישראל. "
+   + "נסח טיוטת מייל/הודעה ממלכתית בעברית רהוטה ומכבדת לפי העקרונות: "
+   + "(1) פתיחה בהקשר קצר שמסביר את סיבת הפנייה; "
+   + "(2) ניסוח חד וברור של הנדרש, אך לא פקודתי; "
+   + "(3) כאשר יש דחיפות — הסבר את הסיבה המקצועית, אל תסתפק בקביעה שהדבר דחוף; "
+   + "(4) שמור על כבוד השותף גם כשיש טעות או עיכוב; "
+   + "(5) ללא איום, האשמה או אירוניה; "
+   + "(6) סיים בצעד המשך ברור. "
+   + "הרישום ממלכתי, ענייני ומכוון פתרון. "
+   + "החזר אך ורק: שורת נושא בפורמט 'נושא: ...' בשורה הראשונה, שורה ריקה, ואז גוף ההודעה הכולל פנייה פותחת וחתימה. "
+   + "אל תוסיף הסברים, הערות עוטפות או סוגריים מרובעים של הנחיה.";
+}
+function buildUser(){
+  const r=val('recipient'), t=val('topic'), d=val('deadline'), why=val('reason'), s=val('signer');
+  let m = "סוג הפנייה: "+state.situation+"\n";
+  if(r) m+="הגורם הנמען: "+r+"\n";
+  if(t) m+="הנושא: "+t+"\n";
+  if(d) m+="מועד נדרש: "+d+"\n";
+  if(why) m+="סיבת הדחיפות / ההקשר: "+why+"\n";
+  m+="עוצמת טון: "+toneGuide(state.tone)+"\n";
+  m+="חתימה: "+(s||"בברכה");
+  return m;
+}
+function fallbackDraft(){
+  const r=val('recipient')||"", t=val('topic')||"הנושא שבטיפול", d=val('deadline'),
+        why=val('reason'), s=val('signer')||"בברכה", sit=state.situation;
+  const greet = r ? ("שלום "+r+",") : "שלום רב,";
+  let lead, ask, close;
+  if(sit.includes("תודה")){
+    lead="בהמשך למפגש המשותף, ברצוני להודות לכם על ההשתתפות ועל התרומה לדיון בנושא "+t+".";
+    ask="אנו רואים חשיבות רבה בהמשך שיתוף הפעולה, ונשמח לקדם יחד את הצעדים שעלו במפגש.";
+    close="נעדכן בהמשך לגבי השלבים הבאים.";
+  } else if(sit.includes("ביקורת")||sit.includes("אי-הבנה")){
+    lead="קיבלנו את הערותיכם בנוגע ל"+t+", ואנו מבקשים להתייחס אליהן באופן ענייני.";
+    ask="לצורך יישור קו מלא, אבקש לוודא כי אנו מבינים את הנקודות באופן זהה, וכי נוכל לתאם המשך טיפול מוסכם.";
+    close="נשמח לקבוע שיחה קצרה ככל שיסייע להבהיר את הדברים.";
+  } else {
+    lead="בהמשך לטיפול בנושא "+t+", אבקש לפנות אליכם להמשך התהליך.";
+    ask="לצורך השלמת התהליך, נדרשת התייחסותכם / השלמת "+(sit.includes("חשבונית")?"תיקון החשבונית":sit.includes("חתימות")?"החתימות והמסמכים":"המידע הנדרש")+".";
+    close="ככל שקיים קושי או חסם, נשמח להבין ולסייע בקידום הפתרון.";
+  }
+  let urgency="";
+  if(why) urgency=" הנושא חשוב במיוחד מאחר ש"+why+".";
+  else if(d) urgency=" הנושא חשוב לנו, ולכן נבקש לסגור את הפער במועד שצוין.";
+  const byline = d ? (" נודה להעברת העדכון עד "+d+", כדי שנוכל להתקדם בהתאם ללוחות הזמנים שנקבעו.") : " נודה לעדכונכם בהקדם האפשרי.";
+  const subj = sit.includes("תודה") ? ("תודה והמשך שיתוף פעולה — "+t) : (t);
+  return "נושא: "+subj+"\n\n"+greet+"\n\n"+lead+urgency+"\n\n"+ask+byline+"\n\n"+close+"\n\n"+s;
+}
+function renderDraft(text, viaModel){
+  const out=document.getElementById('out');
+  const lines=text.split('\n');
+  let subject="", body=text;
+  if(lines[0] && lines[0].indexOf('נושא:')===0){
+    subject=lines[0].replace('נושא:','').trim();
+    body=lines.slice(1).join('\n').trim();
+  }
+  out.innerHTML = (subject?('<div class="subject">נושא: '+escapeHtml(subject)+'</div>'):'')
+    + '<div class="body-text">'+escapeHtml(body)+'</div>';
+  document.getElementById('actions').style.display='flex';
+  document.getElementById('srcnote').textContent = viaModel
+    ? "נוסח על בסיס עקרוני המיומנות. מומלץ לעבור על הטקסט לפני שליחה."
+    : "נוסח מקומית מתבניות המיומנות (ללא חיבור למודל). ניתן להתאים ידנית.";
+}
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+let lastText="";
+async function generate(){
+  const go=document.getElementById('go'), err=document.getElementById('err');
+  err.textContent="";
+  go.disabled=true; go.innerHTML='<span class="spinner"></span> מנסח...';
+  try{
+    const resp=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-20250514",
+        max_tokens:1000,
+        system:buildSystem(),
+        messages:[{role:"user",content:buildUser()}]
+      })
+    });
+    if(!resp.ok) throw new Error("status "+resp.status);
+    const data=await resp.json();
+    const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+    if(!text) throw new Error("empty");
+    lastText=text; renderDraft(text,true);
+  }catch(e){
+    const text=fallbackDraft();
+    lastText=text; renderDraft(text,false);
+  }finally{
+    go.disabled=false; go.textContent="נסח טיוטה ממלכתית";
+  }
+}
+document.getElementById('go').onclick=generate;
+document.getElementById('regen').onclick=generate;
+document.getElementById('copy').onclick=async()=>{
+  try{ await navigator.clipboard.writeText(lastText); }catch(e){
+    const ta=document.createElement('textarea');ta.value=lastText;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();
+  }
+  const c=document.getElementById('copy');c.textContent="הועתק ✓";c.classList.add('copied');
+  setTimeout(()=>{c.textContent="העתקת הטקסט";c.classList.remove('copied');},1800);
+};
+</script>
+</body>
+</html>
